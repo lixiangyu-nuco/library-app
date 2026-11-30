@@ -120,3 +120,11 @@ def member_page(member_id):
         books=library.get_books(),
         borrowed_books=library.get_borrowed_books(member_id),
     )
+
+# 管理者向け貸出履歴ページ
+@app.route("/borrowing_history")
+def borrowing_history():
+    return render_template(
+        "borrowing_history.html",
+        history=library.get_borrowing_history()
+    )
