@@ -3,11 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <title>貸出履歴一覧</title>
+
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
     <h1>貸出履歴一覧</h1>
 
-    <table border="1">
+    <table>
         <thead>
             <tr>
                 <th>書籍ID</th>
@@ -42,6 +54,5 @@
     <p>
         <a href="{{ url_for('index') }}">管理者画面へ戻る</a>
     </p>
-
 </body>
 </html>
