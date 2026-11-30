@@ -11,12 +11,45 @@
             gap: 10px;
             margin-bottom: 10px;
         }
+
+        /* 数値入力欄のスピンボタンを非表示にする */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type="number"] {
+            appearance: textfield;
+        }
+
+        /* テーブルのスタイル */
+        table {
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
     </style>
 </head>
 
 
 <body>
     <h1>図書館管理システム（管理者画面）</h1>
+
+    <!-- ナビ画面へ戻るリンク -->
+    <a href="{{ url_for('home') }}">
+        ナビ画面へ戻る
+    </a>
+
         <!-- ここにメッセージを表示する -->
         {% for message in get_flashed_messages() %}
             <p>{{ message }}</p>
@@ -33,41 +66,36 @@
         </form>
 
         <h2>書籍一覧</h2>
-        <ul>
-            {% for book in books %}
-                <li>
-                    {{ book.book_id }}
-                    {{ book.title }}
-                    {% if book.is_borrowed %}
-                        貸出中
-                    {% else %}
-                        貸出可能
-                    {% endif %}
-                </li>
-            {% endfor %}
-        </ul>
+        <table>
+            <thead>
+                <tr>
+                    <th>書籍ID</th>
+                    <th>書籍名</th>
+                    <th>貸出状態</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>{{ book.book_id }}</td>
+                    <td>{{ book.title }}</td>
+                    <td>
+                        {% if book.is_borrowed %}
+                            貸出中
+                        {% else %}
+                            貸出可能
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
 
         <h2>貸出履歴</h2>
-        <p>
-            <a href="{{ url_for('borrowing_history') }}">貸出履歴一覧を見る</a>
-        </p>
-
-        <h2>会員登録</h2>
-        <form action="{{ url_for('add_member') }}" method="POST">
-            <label>会員名：</label>
-            <input type="text" name="name" required>
-            <label>会員ID：</label>
-            <input type="number" name="member_id" min="1" required>
-            <button type="submit">登録</button>
+        <form action="{{ url_for('borrowing_history') }}" method="GET">
+            <button type="submit">貸出履歴一覧を見る</button>
         </form>
-
-       <h2>会員検索</h2>
-        <form action="{{ url_for('get_member') }}" method="POST">
-            <label>会員ID：</label>
-            <input type="number" name="member_id" min="1" required>
-            <button type="submit">検索</button>
-        </form> 
-
 
 </body>
 </html>

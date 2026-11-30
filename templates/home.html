@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>図書館管理システム</title>
+</head>
+
+<body>
+    <h1>図書館管理システム</h1>
+    <p>利用する画面を選択してください。</p>
+
+    <!-- 会員画面へのボタン -->
+    <form action="{{ url_for('member_entry') }}" method="GET">
+        <button type="submit">会員画面へ</button>
+    </form>
+
+    <!-- 管理者画面へのボタン -->
+    <form action="{{ url_for('index') }}" method="GET">
+        <button type="submit">管理者画面へ</button>
+    </form>
+
+</body>
+</html>
