@@ -46,6 +46,11 @@
             {% endfor %}
         </ul>
 
+        <h2>貸出履歴</h2>
+        <p>
+            <a href="{{ url_for('borrowing_history') }}">貸出履歴一覧を見る</a>
+        </p>
+
         <h2>会員登録</h2>
         <form action="{{ url_for('add_member') }}" method="POST">
             <label>会員名：</label>

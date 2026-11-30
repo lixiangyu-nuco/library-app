@@ -6,5 +6,42 @@
 </head>
 <body>
     <h1>貸出履歴一覧</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>書籍ID</th>
+                <th>書籍名</th>
+                <th>会員ID</th>
+                <th>会員名</th>
+                <th>貸出日時</th>
+                <th>返却日時</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for record in history %}
+            <tr>
+                <td>{{ record.book_id }}</td>
+                <td>{{ record.book_title }}</td>
+                <td>{{ record.member_id }}</td>
+                <td>{{ record.member_name }}</td>
+                <td>{{ record.borrow_date }}</td>
+                <td>
+                    {% if record.return_date is none %}
+                        貸出中
+                    {% else %}
+                        {{ record.return_date }}
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p>
+        <a href="{{ url_for('index') }}">管理者画面へ戻る</a>
+    </p>
+
 </body>
 </html>
