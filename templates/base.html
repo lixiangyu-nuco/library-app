@@ -38,6 +38,21 @@
             background-color: #dddddd;
         }
 
+        /* メニューの見出し */
+        .sidebar h3 {
+            font-size: 14px;
+            color: #666666;
+            margin: 0;
+        }
+
+        /* メニューの区切り線 */
+        .sidebar hr {
+            width: 100%;
+            border: none;
+            border-top: 1px solid #cccccc;
+            margin: 5px 0;
+        }
+
         .content {
             flex: 1;
             padding: 20px;
@@ -49,24 +64,43 @@
 <body>
     <div class="container">
 
-        <!-- サイドバー　-->
+        <!-- サイドバー -->
         <aside class="sidebar">
             <h2>図書館管理</h2>
 
             <nav>
                 <a href="{{ url_for('home') }}">ホーム</a>
-                <a href="{{ url_for('member_entry') }}">会員画面</a>
-                <a href="{{ url_for('index') }}">管理者画面</a>
-                <a href="{{ url_for('borrowing_history') }}">貸出履歴</a>
+
+                <hr>
+
+                <!-- 会員向けメニュー -->
+                <h3>会員メニュー</h3>
+
+                <a href="{{ url_for('member_entry') }}">
+                    会員登録・検索
+                </a>
+
+                <hr>
+
+                <!-- 管理者向けメニュー -->
+                <h3>管理者メニュー</h3>
+
+                <a href="{{ url_for('index') }}">
+                    書籍管理
+                </a>
+
+                <a href="{{ url_for('borrowing_history') }}">
+                    貸出履歴
+                </a>
             </nav>
 
         </aside>
 
-       <!-- メインコンテンツ--> 
-       <main class="content">
+        <!-- メインコンテンツ -->
+        <main class="content">
             {% block content %}
             {% endblock %}
-       </main>
+        </main>
 
     </div>
 </body>
