@@ -1,12 +1,6 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>会員画面</title>
-    <!-- ナビ画面へ戻るリンク -->
-    <a href="{{ url_for('home') }}">
-        ナビ画面へ戻る
-    </a>
+{% extends "base.html" %}
+
+{% block content %}
 
     <style>
         li {
@@ -17,9 +11,9 @@
         }
 
         table {
-        border-collapse: collapse;
-        margin-top: 10px;
-        margin-bottom: 20px;
+            border-collapse: collapse;
+            margin-top: 10px;
+            margin-bottom: 20px;
         }
 
         th, td {
@@ -36,10 +30,13 @@
             margin: 0;
         }
     </style>
-</head>
 
-<body>
     <h1>会員画面</h1>
+
+    <!-- ナビ画面へ戻るリンク -->
+    <a href="{{ url_for('home') }}">
+        ナビ画面へ戻る
+    </a>
 
     <!-- メッセージの表示 -->
     {% for message in get_flashed_messages() %}
@@ -50,7 +47,6 @@
     <h2>会員情報</h2>
     <p>会員ID：{{ member.member_id }}</p>
     <p>会員名：{{ member.name }}</p>
-
 
     <!-- 貸出可能な書籍一覧 -->
     <h2>貸出可能な書籍一覧</h2>
@@ -104,12 +100,11 @@
                 </tr>
             {% endfor %}
         </tbody>
-    </table>   
+    </table>
 
     <!-- 管理者画面に戻る -->
     <form action="{{ url_for('index') }}" method="GET">
         <button type="submit">管理者画面に戻る</button>
-    </form> 
+    </form>
 
-</body>
-</html>
+{% endblock %}

@@ -1,24 +1,20 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>会員入口画面</title>
+{% extends "base.html" %}
+
+{% block content %}
 
     <style>
-    /* 数値入力欄のスピンボタンを非表示にする */
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button {
-        -webkit-appearance: none;
-        margin: 0;
-    }
+        /* 数値入力欄のスピンボタンを非表示にする */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
 
-    input[type="number"] {
-        appearance: textfield;
-    }
+        input[type="number"] {
+            appearance: textfield;
+        }
     </style>
-</head>
 
-<body>
     <h1>会員入口画面</h1>
 
     <a href="{{ url_for('home') }}">
@@ -30,6 +26,7 @@
         <p>{{ message }}</p>
     {% endfor %}
 
+    <!-- 会員登録 -->
     <h2>会員登録</h2>
     <form action="{{ url_for('add_member') }}" method="POST">
         <label>会員名：</label>
@@ -39,12 +36,12 @@
         <button type="submit">登録</button>
     </form>
 
+    <!-- 会員検索 -->
     <h2>会員検索</h2>
     <form action="{{ url_for('get_member') }}" method="POST">
         <label>会員ID：</label>
         <input type="number" name="member_id" min="1" required>
         <button type="submit">検索</button>
-    </form> 
+    </form>
 
-</body>
-</html>
+{% endblock %}

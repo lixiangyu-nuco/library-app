@@ -9,7 +9,7 @@ app.secret_key = "dev-secret-key"
 # ナビ画面
 @app.route('/')
 def home():
-    return render_template('base.html')
+    return render_template('home.html')
 
 @app.route("/index")
 def index():

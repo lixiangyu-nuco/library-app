@@ -12,7 +12,7 @@
 
         .container {
             display: flex;
-            height: 100vh;
+            min-height: 100vh;
         }
 
         .sidebar {
@@ -42,8 +42,6 @@
             flex: 1;
             padding: 20px;
         }
-
-
     </style>
 
 </head>
@@ -56,17 +54,18 @@
             <h2>図書館管理</h2>
 
             <nav>
-                <a href="#">ホーム</a>
-                <a href="#">会員画面</a>
-                <a href="#">管理者画面</a>
-                <a href="#">貸出履歴</a>
+                <a href="{{ url_for('home') }}">ホーム</a>
+                <a href="{{ url_for('member_entry') }}">会員画面</a>
+                <a href="{{ url_for('index') }}">管理者画面</a>
+                <a href="{{ url_for('borrowing_history') }}">貸出履歴</a>
             </nav>
 
         </aside>
 
        <!-- メインコンテンツ--> 
        <main class="content">
-            <h1>会員画面</h1>
+            {% block content %}
+            {% endblock %}
        </main>
 
     </div>

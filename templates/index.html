@@ -1,9 +1,7 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>図書館管理システム</title>
-    
+{% extends "base.html" %}
+
+{% block content %}
+
     <style>
         li {
             display: flex;
@@ -39,10 +37,7 @@
             background-color: #f2f2f2;
         }
     </style>
-</head>
 
-
-<body>
     <h1>図書館管理システム（管理者画面）</h1>
 
     <!-- ナビ画面へ戻るリンク -->
@@ -50,33 +45,36 @@
         ナビ画面へ戻る
     </a>
 
-        <!-- ここにメッセージを表示する -->
-        {% for message in get_flashed_messages() %}
-            <p>{{ message }}</p>
-        {% endfor %}
+    <!-- メッセージの表示 -->
+    {% for message in get_flashed_messages() %}
+        <p>{{ message }}</p>
+    {% endfor %}
 
-        <h2>書籍登録</h2>
-        
-        <form action="{{ url_for('add_book') }}" method="POST">
-            <label>書籍名：</label>
-            <input type="text" name="title" required>
-            <label>書籍ID：</label>
-            <input type="number" name="book_id" min="1" required>
-            <button type="submit">登録</button>
-        </form>
+    <!-- 書籍登録 -->
+    <h2>書籍登録</h2>
 
-        <h2>書籍一覧</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>書籍ID</th>
-                    <th>書籍名</th>
-                    <th>貸出状態</th>
-                </tr>
-            </thead>
+    <form action="{{ url_for('add_book') }}" method="POST">
+        <label>書籍名：</label>
+        <input type="text" name="title" required>
+        <label>書籍ID：</label>
+        <input type="number" name="book_id" min="1" required>
+        <button type="submit">登録</button>
+    </form>
 
-            <tbody>
-                {% for book in books %}
+    <!-- 書籍一覧 -->
+    <h2>書籍一覧</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>書籍ID</th>
+                <th>書籍名</th>
+                <th>貸出状態</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for book in books %}
                 <tr>
                     <td>{{ book.book_id }}</td>
                     <td>{{ book.title }}</td>
@@ -88,16 +86,15 @@
                         {% endif %}
                     </td>
                 </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+            {% endfor %}
+        </tbody>
+    </table>
 
-        <h2>貸出履歴</h2>
-        <form action="{{ url_for('borrowing_history') }}" method="GET">
-            <button type="submit">貸出履歴一覧を見る</button>
-        </form>
+    <!-- 貸出履歴 -->
+    <h2>貸出履歴</h2>
 
-</body>
-</html>
+    <form action="{{ url_for('borrowing_history') }}" method="GET">
+        <button type="submit">貸出履歴一覧を見る</button>
+    </form>
 
-
+{% endblock %}

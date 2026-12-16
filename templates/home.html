@@ -1,11 +1,7 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>図書館管理システム</title>
-</head>
+{% extends "base.html" %}
 
-<body>
+{% block content %}
+
     <h1>図書館管理システム</h1>
     <p>利用する画面を選択してください。</p>
 
@@ -19,5 +15,4 @@
         <button type="submit">管理者画面へ</button>
     </form>
 
-</body>
-</html>
+{% endblock %}

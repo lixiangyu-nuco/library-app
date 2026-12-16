@@ -1,8 +1,6 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-    <meta charset="UTF-8">
-    <title>貸出履歴一覧</title>
+{% extends "base.html" %}
+
+{% block content %}
 
     <style>
         table {
@@ -15,8 +13,7 @@
             text-align: center;
         }
     </style>
-</head>
-<body>
+
     <h1>貸出履歴一覧</h1>
 
     <table>
@@ -33,20 +30,20 @@
 
         <tbody>
             {% for record in history %}
-            <tr>
-                <td>{{ record.book_id }}</td>
-                <td>{{ record.book_title }}</td>
-                <td>{{ record.member_id }}</td>
-                <td>{{ record.member_name }}</td>
-                <td>{{ record.borrow_date }}</td>
-                <td>
-                    {% if record.return_date is none %}
-                        貸出中
-                    {% else %}
-                        {{ record.return_date }}
-                    {% endif %}
-                </td>
-            </tr>
+                <tr>
+                    <td>{{ record.book_id }}</td>
+                    <td>{{ record.book_title }}</td>
+                    <td>{{ record.member_id }}</td>
+                    <td>{{ record.member_name }}</td>
+                    <td>{{ record.borrow_date }}</td>
+                    <td>
+                        {% if record.return_date is none %}
+                            貸出中
+                        {% else %}
+                            {{ record.return_date }}
+                        {% endif %}
+                    </td>
+                </tr>
             {% endfor %}
         </tbody>
     </table>
@@ -54,5 +51,5 @@
     <p>
         <a href="{{ url_for('index') }}">管理者画面へ戻る</a>
     </p>
-</body>
-</html>
+
+{% endblock %}
