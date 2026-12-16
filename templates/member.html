@@ -33,11 +33,6 @@
 
     <h1>会員画面</h1>
 
-    <!-- ナビ画面へ戻るリンク -->
-    <a href="{{ url_for('home') }}">
-        ナビ画面へ戻る
-    </a>
-
     <!-- メッセージの表示 -->
     {% for message in get_flashed_messages() %}
         <p>{{ message }}</p>
@@ -50,6 +45,7 @@
 
     <!-- 貸出可能な書籍一覧 -->
     <h2>貸出可能な書籍一覧</h2>
+
     <table>
         <thead>
             <tr>
@@ -78,6 +74,7 @@
 
     <!-- 現在借りている書籍一覧 -->
     <h2>現在借りている書籍一覧</h2>
+
     <table>
         <thead>
             <tr>
@@ -102,9 +99,9 @@
         </tbody>
     </table>
 
-    <!-- 管理者画面に戻る -->
-    <form action="{{ url_for('index') }}" method="GET">
-        <button type="submit">管理者画面に戻る</button>
-    </form>
+    <!-- 会員入口画面へ戻る -->
+    <a href="{{ url_for('member_entry') }}" class="btn">
+        会員入口画面へ戻る
+    </a>
 
 {% endblock %}

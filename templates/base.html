@@ -10,23 +10,27 @@
             margin: 0;
         }
 
+        /* 画面全体のレイアウト */
         .container {
             display: flex;
             min-height: 100vh;
         }
 
+        /* サイドバー */
         .sidebar {
             width: 200px;
             background-color: #f0f0f0;
             padding: 20px;
         }
 
+        /* ナビゲーションメニュー */
         .sidebar nav {
             display: flex;
             flex-direction: column;
             gap: 15px;
         }
 
+        /* メニューのリンク */
         .sidebar a {
             text-decoration: none;
             color: #333333;
@@ -53,9 +57,34 @@
             margin: 5px 0;
         }
 
+        /* メインコンテンツ */
         .content {
             flex: 1;
             padding: 20px;
+        }
+
+        /* 共通ボタンのスタイル */
+        button,
+        .btn {
+            background-color: #f0f0f0;
+            color: #333333;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+            line-height: 1.5;
+            box-sizing: border-box;
+            text-decoration: none;
+            text-align: center;
+            display: inline-block;
+        }
+
+        /* ボタンのホバー効果 */
+        button:hover,
+        .btn:hover {
+            background-color: #dddddd;
         }
     </style>
 
@@ -69,6 +98,7 @@
             <h2>図書館管理</h2>
 
             <nav>
+                <!-- ホーム画面 -->
                 <a href="{{ url_for('home') }}">ホーム</a>
 
                 <hr>
