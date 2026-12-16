@@ -6,6 +6,10 @@
     <title>図書館管理システム</title>
 
     <style>
+        body {
+            margin: 0;
+        }
+
         .container {
             display: flex;
             height: 100vh;
@@ -17,10 +21,29 @@
             padding: 20px;
         }
 
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: #333333;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .sidebar a:hover {
+            background-color: #dddddd;
+        }
+
         .content {
             flex: 1;
             padding: 20px;
         }
+
+
     </style>
 
 </head>
